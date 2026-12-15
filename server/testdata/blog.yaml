@@ -1,0 +1,31 @@
+server:
+  host: 127.0.0.1
+  port: 5208
+  mode: prod
+  tls_enabled: false
+  cert_file: test.cert
+  key_file: test.key
+
+db:
+  driver: postgresql
+  host: 127.0.0.1
+  port: 5432
+  user: blog
+  password: blog@juhao.cn
+  database: blog
+  max_open_conns: 10
+  max_idle_conns: 20
+  conn_max_lifetime: 60
+  ssl_mode: false
+
+log:
+  dir: C:\Users\justin\Desktop\blog
+  file: blog.log
+  level: info
+  size: 50
+  backups: 5
+  compress: true
+  format: json
+  caller: true
+  time_format: 
+  to_stdout: false
