@@ -42,3 +42,43 @@ func ApplyDefaultLogConfig(config *LogConfig) {
 		config.TimeFormat = DefaultLogTimeFormat
 	}
 }
+
+func (l *LogConfig) GetLogDir() string {
+	return l.Dir
+}
+
+func (l *LogConfig) GetLogFile() string {
+	return l.File
+}
+
+func (l *LogConfig) GetLogLevel() string {
+	return strings.ToUpper(l.Level)
+}
+
+func (l *LogConfig) GetLogSize() int {
+	return l.Size
+}
+
+func (l *LogConfig) GetLogBackups() int {
+	return l.Backups
+}
+
+func (l *LogConfig) GetLogCompress() bool {
+	return l.Compress
+}
+
+func (l *LogConfig) GetLogFormat() string {
+	return l.Format
+}
+
+func (l *LogConfig) GetLogCaller() bool {
+	return l.Caller
+}
+
+func (l *LogConfig) GetLogTimeFormat() string {
+	return l.TimeFormat
+}
+
+func (l *LogConfig) GetLogToStdout() bool {
+	return l.ToStdout
+}

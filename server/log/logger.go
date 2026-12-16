@@ -7,18 +7,18 @@ import (
 	"strings"
 	"time"
 
-	"github.com/juhao5208/blog/server/config"
+	appconfig "github.com/juhao5208/blog/server/config"
 	"go.uber.org/zap"
 	"go.uber.org/zap/zapcore"
 	"gopkg.in/natefinch/lumberjack.v2"
 )
 
 // NewLogger 创建logger
-func NewLogger(config config.LogConfig) (*zap.Logger, error) {
+func NewLogger(config appconfig.LogConfig) (*zap.Logger, error) {
 	if strings.TrimSpace(config.Dir) == "" || strings.TrimSpace(config.File) == "" {
 		return nil, fmt.Errorf("dir or file is required")
 	}
-	config.ApplyDefaultLogConfig(&config)
+	appconfig.ApplyDefaultLogConfig(&config)
 
 	// 解析日志级别
 	var level zapcore.Level
@@ -59,7 +59,7 @@ func NewLogger(config config.LogConfig) (*zap.Logger, error) {
 }
 
 // buildEncoder 构建encoder
-func buildEncoder(config config.LogConfig) zapcore.Encoder {
+func buildEncoder(config appconfig.LogConfig) zapcore.Encoder {
 	encoderConfig := zap.NewProductionEncoderConfig()
 	encoderConfig.TimeKey = "ts"
 	encoderConfig.LevelKey = "level"

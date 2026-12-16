@@ -1,40 +1,26 @@
 package main
 
 import (
+	"flag"
 	"fmt"
-	"os"
+	"log"
 
-	appconfig "github.com/juhao5208/blog/server/config"
-	"github.com/spf13/pflag"
-	"github.com/spf13/viper"
+	"github.com/juhao5208/blog/server/config"
 )
-
-var configFile string
-var config appconfig.Config
-
-func init() {
-	pflag.StringVarP(&configFile, "config", "c", "config.yaml", "config file")
-	pflag.Parse()
-
-	viper.BindPFlags(pflag.CommandLine)
-	viper.SetConfigFile(configFile)
-	viper.SetConfigType("yaml")
-
-	if err := viper.ReadInConfig(); err != nil {
-		fmt.Printf("viper.ReadInConfig() error %v\n", err)
-		os.Exit(1)
-	}
-
-	if err := viper.Unmarshal(&config); err != nil {
-		fmt.Printf("viper.Unmarshal err:%v\n", err)
-		os.Exit(1)
-	}
-}
 
 func main() {
 	fmt.Printf("======================== start blog server...")
-	fmt.Printf("log config:%+v\n", config.Log)
-	fmt.Printf("db config:%+v\n", config.DB)
-	fmt.Printf("server config:%+v\n", config.Server)
+	var configPath string
+	flag.StringVar(&configPath, "config", "", "path to config file")
+	flag.Parse()
+
+	globalConfig, err := config.LoadConfig(configPath)
+	if err != nil {
+		log.Fatal("load config file error:", err)
+	}
+
+	fmt.Printf("log config: %+v\n", globalConfig.DB)
+	fmt.Printf("server config: %+v\n", globalConfig.Server)
+	fmt.Printf("db config: %+v\n", globalConfig.DB)
 
 }

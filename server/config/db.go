@@ -12,3 +12,43 @@ type DBConfig struct {
 	ConnMaxLifetime int    `mapstructure:"conn_max_lifetime" yaml:"conn_max_lifetime"`
 	SSLMode         bool   `mapstructure:"ssl_mode" yaml:"ssl_mode"`
 }
+
+func (d *DBConfig) GetDbDriver() string {
+	return d.Driver
+}
+
+func (d *DBConfig) GetDbHost() string {
+	return d.Host
+}
+
+func (d *DBConfig) GetDbPort() string {
+	return d.Port
+}
+
+func (d *DBConfig) GetDbUser() string {
+	return d.User
+}
+
+func (d *DBConfig) GetDbPwd() string {
+	return d.Password
+}
+
+func (d *DBConfig) GetDbName() string {
+	return d.Database
+}
+
+func (d *DBConfig) GetMaxOpenConns() int {
+	return d.MaxOpenConns
+}
+
+func (d *DBConfig) GetMaxIdleConns() int {
+	return d.MaxIdleConns
+}
+
+func (d *DBConfig) GetConnMaxLifetime() int {
+	return d.ConnMaxLifetime
+}
+
+func (d *DBConfig) GetSSLMode() bool {
+	return d.SSLMode
+}
